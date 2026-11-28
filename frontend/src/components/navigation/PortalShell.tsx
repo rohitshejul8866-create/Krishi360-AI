@@ -41,6 +41,7 @@ const homeFor: Record<Role, string> = {
   farmer: '/farmer/dashboard',
   expert: '/expert/dashboard',
   admin: '/admin/dashboard',
+  buyer: '/buyer/dashboard',
 }
 
 export function PortalShell({ role, portalName, navItems }: PortalShellProps) {

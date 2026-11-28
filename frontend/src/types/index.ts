@@ -1,4 +1,4 @@
-export type Role = 'farmer' | 'expert' | 'admin'
+export type Role = 'farmer' | 'expert' | 'admin' | 'buyer'
 export type Severity = 'info' | 'success' | 'warning' | 'critical'
 export type CaseStatus = 'new' | 'ai_review' | 'expert_review' | 'resolved'
 export type ReviewStatus = 'pending' | 'in_review' | 'completed' | 'needs_info'
@@ -271,6 +271,44 @@ export interface PlatformSettings {
   storageAlertHumidity: number
 }
 
+export interface CollectiveLot {
+  id: string
+  fpoName: string
+  crop: string
+  quantityQuintals: number
+  qualityGrade: 'Grade A (Export)' | 'Grade B (Standard)' | 'Fair Average Quality (FAQ)'
+  targetPricePerQtl: number
+  location: string
+  status: 'open' | 'matched' | 'dispatched' | 'settled'
+  buyerName?: string
+  createdAt: string
+}
+
+export interface BuyerDemand {
+  id: string
+  buyerName: string
+  crop: string
+  requiredQuantityQuintals: number
+  gradeNeeded: string
+  maxPricePerQtl: number
+  paymentTimelineDays: number
+  location: string
+  status: 'active' | 'fulfilled'
+}
+
+export interface OrderMilestone {
+  id: string
+  lotId: string
+  crop: string
+  quantity: number
+  status: 'weighing_verified' | 'dispatch_scheduled' | 'in_transit' | 'delivered' | 'payment_confirmed'
+  weighingRecordTonnes: number
+  transportCost: number
+  netRealization: number
+  paymentDate: string
+  updatedDate: string
+}
+
 export interface ApiEnvelope<T> {
   data: T
   meta: {
@@ -279,3 +317,4 @@ export interface ApiEnvelope<T> {
     timestamp: string
   }
 }
+

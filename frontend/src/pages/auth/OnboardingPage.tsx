@@ -11,7 +11,12 @@ const steps = [
   { icon: Warehouse, title: 'Check a storage batch', text: 'Review simulated sensor values and alert history.' },
 ]
 
-const homeFor = { farmer: '/farmer/dashboard', expert: '/expert/dashboard', admin: '/admin/dashboard' }
+const homeFor: Record<string, string> = {
+  farmer: '/farmer/dashboard',
+  expert: '/expert/dashboard',
+  admin: '/admin/dashboard',
+  buyer: '/buyer/dashboard',
+}
 
 export function OnboardingPage() {
   const { user } = useAuth()

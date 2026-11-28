@@ -11,6 +11,9 @@ import { PageTransition } from './components/animations/PageTransition'
 import { FarmerLayout } from './layouts/FarmerLayout'
 import { ExpertLayout } from './layouts/ExpertLayout'
 import { AdminLayout } from './layouts/AdminLayout'
+import { BuyerLayout } from './layouts/BuyerLayout'
+import { BuyerDashboardPage } from './pages/buyer/BuyerDashboardPage'
+import { BuyerManagementPage } from './pages/admin/BuyerManagementPage'
 import { LandingPage } from './pages/landing/LandingPage'
 import { LoginPage } from './pages/auth/LoginPage'
 import { RegisterPage } from './pages/auth/RegisterPage'
@@ -57,6 +60,7 @@ const homeFor: Record<Role, string> = {
   farmer: '/farmer/dashboard',
   expert: '/expert/dashboard',
   admin: '/admin/dashboard',
+  buyer: '/buyer/dashboard',
 }
 
 function Animated({ children }: { children: ReactNode }) {
@@ -140,12 +144,23 @@ function AppRoutes() {
           <Route path="experts" element={<Animated><ExpertManagementPage /></Animated>} />
           <Route path="cases" element={<Animated><CropCaseManagementPage /></Animated>} />
           <Route path="mandi" element={<Animated><MandiDataManagementPage /></Animated>} />
+          <Route path="buyers" element={<Animated><BuyerManagementPage /></Animated>} />
           <Route path="storage" element={<Animated><StorageMonitoringPage /></Animated>} />
           <Route path="schemes" element={<Animated><SchemeManagementPage /></Animated>} />
           <Route path="analytics" element={<Animated><ReportsAnalyticsPage /></Animated>} />
           <Route path="audit-logs" element={<Animated><AuditLogsPage /></Animated>} />
           <Route path="backend" element={<Animated><BackendDatabasePage /></Animated>} />
           <Route path="settings" element={<Animated><PlatformSettingsPage /></Animated>} />
+        </Route>
+
+        <Route path="/buyer" element={<BuyerLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<Animated><BuyerDashboardPage /></Animated>} />
+          <Route path="demands" element={<Animated><BuyerDashboardPage /></Animated>} />
+          <Route path="lots" element={<Animated><BuyerDashboardPage /></Animated>} />
+          <Route path="contracts" element={<Animated><BuyerDashboardPage /></Animated>} />
+          <Route path="profile" element={<Animated><ProfilePage /></Animated>} />
+          <Route path="settings" element={<Animated><SettingsPage /></Animated>} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

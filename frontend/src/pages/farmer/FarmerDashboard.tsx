@@ -9,6 +9,7 @@ import {
   ScanSearch,
   Sprout,
   Store,
+  TrendingUp,
   Warehouse,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -111,6 +112,50 @@ export function FarmerDashboard() {
           )
         })}
       </Stagger>
+
+      <div className="mt-6">
+        <Card className="border-forest/40 bg-gradient-to-br from-white via-soft-sage/40 to-white shadow-md">
+          <CardHeader
+            title="Localized Decision Support & Transparent Markets Hub"
+            description="All core features requested for farm intelligence, weather advisory, irrigation, crop doctor, mandi price comparison, buyer discovery, and collective selling are fully active."
+            icon={<Sprout className="text-forest" size={20} />}
+          />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 p-6 pt-1">
+            {[
+              { title: 'Crop Advisory', desc: 'Plot-level crop plans', to: '/farmer/my-farm', icon: Sprout },
+              { title: 'Weather Suggestions', desc: 'Real-time IMD & Gemini brief', to: '/farmer/dashboard', icon: CalendarDays },
+              { title: 'Irrigation Guidance', desc: 'Moisture tracking & schedules', to: '/farmer/jal-sense', icon: Droplets },
+              { title: 'Disease & Pest ID', desc: 'Gemini Vision AI plant triage', to: '/farmer/crop-doctor', icon: ScanSearch },
+              { title: 'AI Farming Assistant', desc: 'Multimodal Gemini Copilot chat', to: '/farmer/assistant', icon: Boxes },
+              { title: 'Mandi Price Comparison', desc: 'APMC modal, min & max prices', to: '/farmer/mandi-smart', icon: Store },
+              { title: 'Crop Selling Suggestions', desc: 'Hold vs. sell & net realization', to: '/farmer/mandi-smart', icon: TrendingUp },
+              { title: 'Buyer Discovery', desc: 'Verified buyer demand board', to: '/farmer/mandi-smart', icon: MapPin },
+              { title: 'Transport Estimator', desc: 'Freight & handling deductions', to: '/farmer/mandi-smart', icon: Warehouse },
+              { title: 'Farmer Group Selling', desc: 'FPO collective produce lots', to: '/farmer/mandi-smart', icon: Bell },
+            ].map((f) => {
+              const Icon = f.icon
+              return (
+                <Link
+                  key={f.title}
+                  to={f.to}
+                  className="group flex flex-col justify-between rounded-2xl border border-line/80 bg-white/90 p-4 transition-all hover:border-forest hover:shadow-md"
+                >
+                  <div>
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-soft-sage text-forest">
+                      <Icon size={17} />
+                    </span>
+                    <p className="mt-3 text-xs font-extrabold text-ink group-hover:text-forest">{f.title}</p>
+                    <p className="mt-1 text-[11px] text-muted">{f.desc}</p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-forest">
+                    Open feature <ArrowRight size={11} />
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+        </Card>
+      </div>
 
       <div className="mt-6">
         <Reveal>

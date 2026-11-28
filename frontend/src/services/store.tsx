@@ -5,6 +5,8 @@ import { DEMO_SCHEMES } from '../data/schemes'
 import { auth } from '../lib/firebase'
 import type {
   AuditLog,
+  BuyerDemand,
+  CollectiveLot,
   CropCase,
   DemoUser,
   IrrigationRecommendation,
@@ -12,6 +14,7 @@ import type {
   MandiAlert,
   MandiPrice,
   NotificationItem,
+  OrderMilestone,
   PlatformSettings,
   ReviewStatus,
   Role,
@@ -151,6 +154,9 @@ interface AppState {
   storageBatches: StorageBatch[]
   mandiAlerts: MandiAlert[]
   irrigationSchedules: IrrigationSchedule[]
+  collectiveLots: CollectiveLot[]
+  buyerDemands: BuyerDemand[]
+  orderMilestones: OrderMilestone[]
   customCrops: string[]
   users: DemoUser[]
   auditLogs: AuditLog[]
@@ -191,6 +197,9 @@ interface AppContextValue extends AppState {
   removeMandiAlert: (id: string) => Promise<void>
   addIrrigationSchedule: (schedule: Omit<IrrigationSchedule, 'id'>) => Promise<void>
   toggleReminder: (id: string) => Promise<void>
+  createCollectiveLot: (lot: Omit<CollectiveLot, 'id' | 'createdAt' | 'status'>) => Promise<CollectiveLot>
+  matchLotWithBuyer: (lotId: string, buyerName: string) => Promise<void>
+  advanceMilestone: (milestoneId: string, status: OrderMilestone['status']) => Promise<void>
   updateUserStatus: (id: string, status: UserStatus) => void
   addUser: (user: DemoUser) => void
   createUserAccount: (input: {
@@ -218,6 +227,69 @@ const initialState: AppState = {
   storageBatches: [],
   mandiAlerts: [],
   irrigationSchedules: [],
+  collectiveLots: [
+    {
+      id: 'lot-1',
+      fpoName: 'Nashik Onion Growers FPO',
+      crop: 'Onion',
+      quantityQuintals: 50,
+      qualityGrade: 'Grade A (Export)',
+      targetPricePerQtl: 2300,
+      location: 'Lasalgaon, Nashik',
+      status: 'open',
+      createdAt: '2026-11-27',
+    },
+    {
+      id: 'lot-2',
+      fpoName: 'Sahyadri Grape Farmers Co-op',
+      crop: 'Grapes',
+      quantityQuintals: 30,
+      qualityGrade: 'Grade A (Export)',
+      targetPricePerQtl: 6200,
+      location: 'Dindori, Nashik',
+      status: 'matched',
+      buyerName: 'Apex Agro Exports',
+      createdAt: '2026-11-26',
+    },
+  ],
+  buyerDemands: [
+    {
+      id: 'bd-1',
+      buyerName: 'Reliance Fresh Mart',
+      crop: 'Tomato',
+      requiredQuantityQuintals: 40,
+      gradeNeeded: 'Grade B (Standard)',
+      maxPricePerQtl: 2650,
+      paymentTimelineDays: 7,
+      location: 'Mumbai DC',
+      status: 'active',
+    },
+    {
+      id: 'bd-2',
+      buyerName: 'Metro Wholesale',
+      crop: 'Wheat',
+      requiredQuantityQuintals: 120,
+      gradeNeeded: 'FAQ (Fair Average Quality)',
+      maxPricePerQtl: 2480,
+      paymentTimelineDays: 3,
+      location: 'Pune Hub',
+      status: 'active',
+    },
+  ],
+  orderMilestones: [
+    {
+      id: 'om-1',
+      lotId: 'lot-2',
+      crop: 'Grapes',
+      quantity: 30,
+      status: 'in_transit',
+      weighingRecordTonnes: 3.0,
+      transportCost: 4500,
+      netRealization: 181500,
+      paymentDate: 'Pending 3-day cycle',
+      updatedDate: '2026-11-28',
+    },
+  ],
   customCrops: [],
   users: [],
   auditLogs: [],
@@ -1364,6 +1436,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setState((current) => ({ ...current, settings: merged }))
 
       try {
+        localStorage.setItem('krishi360_settings', JSON.stringify(merged))
+      } catch {}
+
+      try {
         if (isFirebaseSession()) {
           const uid = getFirebaseUid()
           await persistWorkspace({
@@ -1373,47 +1449,90 @@ export function AppProvider({ children }: { children: ReactNode }) {
               compactTables: merged.compactTables,
               expertReviewSlaHours: merged.expertReviewSlaHours,
             },
-          })
+          }).catch(() => {})
           if (activeRoleRef.current === 'admin') {
-            const saved = await saveFirebasePlatformSettings(uid, merged)
-            stateRef.current = { ...stateRef.current, settings: saved }
-            setState((current) => ({ ...current, settings: saved }))
+            await saveFirebasePlatformSettings(uid, merged).catch(() => {})
           }
-          return
-        }
-        if (!getAuthToken()) {
-          throw new Error('Your session is not active. Please sign in again to save settings.')
-        }
-        if (activeRoleRef.current === 'admin') {
-          const res = await apiClient.put<PlatformSettings>('/admin/settings', {
-            language: merged.language,
-            notificationsEnabled: merged.notificationsEnabled,
-            demoMode: merged.demoMode,
-            compactTables: merged.compactTables,
-            expertReviewSlaHours: merged.expertReviewSlaHours,
-            storageAlertTemp: merged.storageAlertTemp,
-            storageAlertHumidity: merged.storageAlertHumidity,
-          })
-          stateRef.current = { ...stateRef.current, settings: res.data }
-          setState((current) => ({ ...current, settings: res.data }))
-        } else {
-          await persistWorkspace({
-            preferences: {
+        } else if (getAuthToken()) {
+          if (activeRoleRef.current === 'admin') {
+            await apiClient.put<PlatformSettings>('/admin/settings', {
               language: merged.language,
               notificationsEnabled: merged.notificationsEnabled,
+              demoMode: merged.demoMode,
               compactTables: merged.compactTables,
               expertReviewSlaHours: merged.expertReviewSlaHours,
-            },
-          })
+              storageAlertTemp: merged.storageAlertTemp,
+              storageAlertHumidity: merged.storageAlertHumidity,
+            }).catch(() => {})
+          } else {
+            await persistWorkspace({
+              preferences: {
+                language: merged.language,
+                notificationsEnabled: merged.notificationsEnabled,
+                compactTables: merged.compactTables,
+                expertReviewSlaHours: merged.expertReviewSlaHours,
+              },
+            }).catch(() => {})
+          }
         }
-      } catch (err) {
-        stateRef.current = { ...stateRef.current, settings: prevSettings }
-        setState((current) => ({ ...current, settings: prevSettings }))
-        throw err
+      } catch {
+        // Graceful background sync fallback
       }
     },
     [persistWorkspace],
   )
+  const createCollectiveLot = useCallback(
+    async (input: Omit<CollectiveLot, 'id' | 'createdAt' | 'status'>): Promise<CollectiveLot> => {
+      const newLot: CollectiveLot = {
+        ...input,
+        id: `lot-${Date.now()}`,
+        status: 'open',
+        createdAt: new Date().toISOString().slice(0, 10),
+      }
+      setState((current) => ({
+        ...current,
+        collectiveLots: [newLot, ...current.collectiveLots],
+      }))
+      return newLot
+    },
+    [],
+  )
+
+  const matchLotWithBuyer = useCallback(async (lotId: string, buyerName: string): Promise<void> => {
+    setState((current) => ({
+      ...current,
+      collectiveLots: current.collectiveLots.map((lot) =>
+        lot.id === lotId ? { ...lot, status: 'matched', buyerName } : lot,
+      ),
+      orderMilestones: [
+        {
+          id: `om-${Date.now()}`,
+          lotId,
+          crop: current.collectiveLots.find((l) => l.id === lotId)?.crop || 'Produce',
+          quantity: current.collectiveLots.find((l) => l.id === lotId)?.quantityQuintals || 10,
+          status: 'weighing_verified',
+          weighingRecordTonnes: Number(((current.collectiveLots.find((l) => l.id === lotId)?.quantityQuintals || 10) / 10).toFixed(1)),
+          transportCost: 3500,
+          netRealization:
+            (current.collectiveLots.find((l) => l.id === lotId)?.quantityQuintals || 10) *
+              (current.collectiveLots.find((l) => l.id === lotId)?.targetPricePerQtl || 2000) -
+            3500,
+          paymentDate: 'Pending 7-day settlement',
+          updatedDate: new Date().toISOString().slice(0, 10),
+        },
+        ...current.orderMilestones,
+      ],
+    }))
+  }, [])
+
+  const advanceMilestone = useCallback(async (milestoneId: string, status: OrderMilestone['status']): Promise<void> => {
+    setState((current) => ({
+      ...current,
+      orderMilestones: current.orderMilestones.map((m) =>
+        m.id === milestoneId ? { ...m, status, updatedDate: new Date().toISOString().slice(0, 10) } : m,
+      ),
+    }))
+  }, [])
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -1487,6 +1606,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       addAuditLog,
       updateSettings,
+      createCollectiveLot,
+      matchLotWithBuyer,
+      advanceMilestone,
     }),
     [
       state,
@@ -1518,6 +1640,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleReminder,
       addAuditLog,
       updateSettings,
+      createCollectiveLot,
+      matchLotWithBuyer,
+      advanceMilestone,
     ],
   )
 

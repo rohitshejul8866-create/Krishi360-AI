@@ -1,0 +1,58 @@
+export const translations: Record<string, Record<string, string>> = {
+  English: {
+    'ai.assistant': 'AI Agriculture Assistant',
+    'crop.doctor': 'CropDoctor AI',
+    'mandi.smart': 'MandiSmart',
+    'jal.sense': 'JalSense',
+    'grain.guard': 'GrainGuard',
+    'scheme.saathi': 'SchemeSaathi',
+    'my.farm': 'My Farm Plots',
+    'settings': 'Settings',
+    'save.preferences': 'Save preferences',
+    'preferred.language': 'Preferred language',
+    'portal.notifications': 'Portal notifications',
+    'compact.tables': 'Compact tables',
+    'environment.status': 'Environment status',
+    'backend.connection': 'Backend connection',
+    'welcome.copilot': 'Namaste! I am the KRISHI360 AI Copilot powered by Gemini.',
+  },
+  'हिन्दी': {
+    'ai.assistant': 'एआई कृषि सहायक',
+    'crop.doctor': 'क्रॉपडॉक्टर एआई',
+    'mandi.smart': 'मंडीस्मार्ट',
+    'jal.sense': 'जलसेन्स',
+    'grain.guard': 'ग्रेन्गार्ड',
+    'scheme.saathi': 'स्कीमसाथी',
+    'my.farm': 'मेरे खेत के भूखंड',
+    'settings': 'सेटिंग्स',
+    'save.preferences': 'प्राथमिकताएं सहेजें',
+    'preferred.language': 'पसंदीदा भाषा',
+    'portal.notifications': 'पोर्टल सूचनाएं',
+    'compact.tables': 'कॉम्पैक्ट तालिकाएं',
+    'environment.status': 'पर्यावरण स्थिति',
+    'backend.connection': 'बैकएंड कनेक्शन',
+    'welcome.copilot': 'नमस्ते! मैं जेमिनी द्वारा संचालित KRISHI360 एआई सहयात्री हूँ।',
+  },
+  'मराठी': {
+    'ai.assistant': 'एआय कृषी सहाय्यक',
+    'crop.doctor': 'क्रॉपडॉक्टर एआय',
+    'mandi.smart': 'मंडीस्मार्ट',
+    'jal.sense': 'जलसेन्स',
+    'grain.guard': 'ग्रेन्गार्ड',
+    'scheme.saathi': 'स्कीमसाथी',
+    'my.farm': 'माझे शेत भूखंड',
+    'settings': 'सेटिंग्ज',
+    'save.preferences': 'प्राधान्ये सेव्ह करा',
+    'preferred.language': 'प्राधान्याची भाषा',
+    'portal.notifications': 'पोर्टल सूचना',
+    'compact.tables': 'कॉम्पैक्ट सारण्या',
+    'environment.status': 'पर्यावरण स्थिती',
+    'backend.connection': 'बॅकएंड कनेक्शन',
+    'welcome.copilot': 'नमस्कार! मी जेमिनी द्वारे चालणारा KRISHI360 एआय सहाय्यक आहे.',
+  },
+}
+
+export function translate(key: string, language = 'English'): string {
+  const langTable = translations[language] ?? translations['English']
+  return langTable[key] ?? translations['English'][key] ?? key
+}

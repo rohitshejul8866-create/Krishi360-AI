@@ -22,6 +22,7 @@ const navItems: PortalNavItem[] = [
   { label: 'Expert Management', to: '/admin/experts', icon: Users, group: 'People' },
   { label: 'Crop Case Management', to: '/admin/cases', icon: Activity, group: 'Operations' },
   { label: 'Mandi Data', to: '/admin/mandi', icon: Database, group: 'Operations' },
+  { label: 'Buyer & Contracts', to: '/admin/buyers', icon: Users, group: 'Operations' },
   { label: 'Storage Monitoring', to: '/admin/storage', icon: Warehouse, group: 'Operations' },
   { label: 'Scheme Management', to: '/admin/schemes', icon: MessageSquareText, group: 'Operations' },
   { label: 'Reports & Analytics', to: '/admin/analytics', icon: FileBarChart, group: 'Insights' },

@@ -7,12 +7,14 @@ const homeFor: Record<Role, string> = {
   farmer: '/farmer/dashboard',
   expert: '/expert/dashboard',
   admin: '/admin/dashboard',
+  buyer: '/buyer/dashboard',
 }
 
 const loginFor: Record<Role, string> = {
   farmer: '/login',
   expert: '/expert/login',
   admin: '/admin/login',
+  buyer: '/login',
 }
 
 export function ProtectedRoute({ children, allowedRole }: { children: ReactNode; allowedRole: Role }) {
