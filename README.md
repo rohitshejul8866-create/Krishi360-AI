@@ -1,28 +1,34 @@
-KRISHI360 AI - TECHFEST, IIT BOMBAY (HACKATHON DECK & LINKS)
-=====================================================
-Project Name:
-Krishi360 AI (Seed-to-Sale Agricultural Intelligence)
-Team Name:
-CodeRush
-Team Members:
-1. Rohit Shejul
-2. Saurabh
-3. Anshul Bodkhe
-Theme & Event:
-Techfest, IIT Bombay
-Theme: Farmers • Markets & Fair Income
-Sponsored by AWS
------------------------------------------------------
-PROJECT LINKS:
------------------------------------------------------
-1. AWS Deployed Live App:
-   https://main.d2tmt9vmouektc.amplifyapp.com
-2. GitHub Repository:
-   https://github.com/rohitshejul8866-create/Krishi360-AI
------------------------------------------------------
-INCLUDED FILES IN THIS FOLDER:
------------------------------------------------------
-- Krishi360_AI_Hackathon_Deck.pdf  (Ready-to-present / submit PDF deck)
-- Krishi360_AI_Hackathon_Deck.pptx (Editable PowerPoint deck with IIT Bombay & AWS Sponsor branding)
-- links.txt                        (Plain text links for quick copy-paste)
-- README.md                        (Detailed project overview and track information)
+Krishi360 AI
+
+Live Deployed Link: https://main.d2tmt9vmouektc.amplifyapp.com
+
+Krishi360 AI is a web platform built to help farmers with crop advisory, weather updates, irrigation planning, storage monitoring, mandi price comparison, and collective selling.
+
+Main Features
+CropDoctor AI: Upload crop leaf images and symptoms to get AI-assisted triage and expert review.
+MandiSmart: Compare nearby mandi prices and calculate net earnings after transport and handling costs.
+Collective Lots: Pool farm produce through FPOs and connect directly with verified buyers.
+JalSense: Soil moisture tracking and irrigation recommendations based on crop stage and weather.
+GrainGuard: Storage temperature and humidity monitoring with spoilage alerts.
+SchemeSaathi & AI Copilot: Government scheme checklists and a farm Q&A assistant.
+
+Tech Stack
+Frontend: React, TypeScript, Vite, Tailwind CSS
+Backend: Node.js, Express
+Database & Auth: Firebase Firestore & Auth (AWS DynamoDB ready)
+AI & APIs: Google Gemini AI, Open-Meteo Weather, Google Maps
+Deployment: AWS Amplify (https://main.d2tmt9vmouektc.amplifyapp.com)
+
+
+Run Locally
+bash
+git clone https://github.com/rohitshejul8866-create/Krishi360-AI.git
+cd Krishi360-AI
+npm install --legacy-peer-deps
+npm run dev
+
+
+Team
+Team: Scam 360
+Member: Rohit Shejul
+Event: IIT bombay x Amazon AWS 
