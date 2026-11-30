@@ -14,11 +14,17 @@ Krishi360 AI is a smart farming and market intelligence web platform built for s
 Key Features
 
 CropDoctor AI: Upload crop leaf photos and symptoms for AI-assisted disease triage and expert review.
+
 MandiSmart: Compare nearby mandi prices and estimate net proceeds after transport and handling costs.
+
 Collective Lots: Pool produce through FPOs and match directly with verified buyers.
+
 JalSense: Track soil moisture and get simple irrigation schedules using crop and weather context.
+
 GrainGuard: Monitor storage temperature and humidity with early spoilage alerts.
+
 SchemeSaathi & AI Copilot: Discover relevant government schemes and ask farm-related questions.
+
 
 Tech Stack
 
