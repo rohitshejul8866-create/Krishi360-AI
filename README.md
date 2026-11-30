@@ -2,6 +2,7 @@ Krishi360 AI — Project Description
 Project Name: Krishi360 AI
 Team Name: Scam 360
 Team Member: Rohit Shejul
+
 Live Deployed Link: https://main.d2tmt9vmouektc.amplifyapp.com
 
 GitHub Repository: https://github.com/rohitshejul8866-create/Krishi360-AI
