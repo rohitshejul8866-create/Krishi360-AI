@@ -29,3 +29,5 @@ SchemeSaathi & AI Copilot: Discover relevant government schemes and ask farm-rel
 Tech Stack
 
 React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Firebase Firestore & Auth, Google Gemini AI, Open-Meteo Weather, Google Maps, AWS Amplify.
+
+off campus code -YK9ZEV
