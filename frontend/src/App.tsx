@@ -28,6 +28,7 @@ import { AssistantPage } from './pages/farmer/AssistantPage'
 import { NotificationsPage } from './pages/farmer/NotificationsPage'
 import { ProfilePage } from './pages/farmer/ProfilePage'
 import { SettingsPage } from './pages/farmer/SettingsPage'
+import { TodaysDecisionTab } from './pages/farmer/TodaysDecisionTab'
 import { CropDoctorPage } from './modules/crop-doctor/CropDoctorPage'
 import { MandiSmartPage } from './modules/mandi-smart/MandiSmartPage'
 import { JalSensePage } from './modules/jal-sense/JalSensePage'
@@ -110,6 +111,7 @@ function AppRoutes() {
 
         <Route path="/farmer" element={<FarmerLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="decision" element={<Animated><TodaysDecisionTab /></Animated>} />
           <Route path="dashboard" element={<Animated><FarmerDashboard /></Animated>} />
           <Route path="my-farm" element={<Animated><MyFarm /></Animated>} />
           <Route path="my-crops" element={<Animated><MyCrops /></Animated>} />

@@ -18,6 +18,7 @@ import { createRouter, type Route } from './backend/src/handlers/router';
 import { buildAuditRoutes, buildSchemeRoutes } from './backend/src/handlers/schemes';
 import { buildGrainGuardRoutes } from './backend/src/handlers/storage';
 import { buildWorkspaceRoutes } from './backend/src/handlers/workspace';
+import { buildBuyerMatchingRoutes } from './backend/src/handlers/buyers';
 import { closeSqliteDbs } from './backend/src/repositories/sqlite/client';
 import { seedDemoPortalData } from './backend/src/seed/demoPortalSeed';
 import { runKrishiCopilotChat, runLiveIntelligenceBrief } from './backend/src/services/ai/copilot';
@@ -114,6 +115,7 @@ async function startServer() {
     ...buildSchemeRoutes(config, container),
     ...buildAuditRoutes(config, container),
     ...buildWorkspaceRoutes(config, container),
+    ...buildBuyerMatchingRoutes(config, container),
   ];
   const compiled = compileRoutes(routes);
   const router = createRouter(routes, config);

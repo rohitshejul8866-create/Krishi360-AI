@@ -17,6 +17,7 @@ import type { PortalNavItem } from '../components/navigation/PortalShell'
 import { ProtectedRoute } from '../routes/ProtectedRoute'
 
 const navItems: PortalNavItem[] = [
+  { label: "Today's Decision", to: '/farmer/decision', icon: Sprout, group: 'Workspace' },
   { label: 'Dashboard', to: '/farmer/dashboard', icon: LayoutDashboard, group: 'Workspace' },
   { label: 'My Farm', to: '/farmer/my-farm', icon: Map, group: 'Workspace' },
   { label: 'My Crops', to: '/farmer/my-crops', icon: Sprout, group: 'Workspace' },

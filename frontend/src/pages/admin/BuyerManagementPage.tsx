@@ -1,4 +1,4 @@
-import { Building2, Handshake, Store } from 'lucide-react'
+import { Building2, Handshake, ShieldCheck, Store } from 'lucide-react'
 import { PageHeader } from '../../components/common/PageHeader'
 import { DemoNote } from '../../components/common/DemoNote'
 import { Card, CardHeader } from '../../components/ui/Card'
@@ -15,10 +15,10 @@ export function BuyerManagementPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Admin Portal · Marketplace Oversight"
+        eyebrow="Admin Portal · Marketplace Oversight & Supply Chain Audit"
         title="Buyer & Collective Contract Management"
-        description="Monitor registered institutional buyers, posted produce demands, and active FPO-to-buyer contracts."
-        badge={<DemoNote label="Admin Oversight" />}
+        description="Consolidated audit of all registered buyer profiles, active procurement contracts, associated farmer FPO groups, and supply chain transparency records."
+        badge={<DemoNote label="Admin Supply Chain Audit" />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -26,6 +26,44 @@ export function BuyerManagementPage() {
         <StatCard label="FPO Collective Lots" value={collectiveLots.length} detail="Aggregate farmer produce" icon={<Building2 size={18} />} />
         <StatCard label="Matched Contracts" value={matchedLots.length} detail="Secured by buyers" icon={<Handshake size={18} />} tone="forest" />
         <StatCard label="Active Orders" value={orderMilestones.length} detail="Weighing & settlement" icon={<Building2 size={18} />} />
+      </div>
+
+      <div className="mt-6">
+        <Card>
+          <CardHeader
+            title="Admin Supply Chain Audit Table"
+            description="Consolidated view linking institutional buyers, active procurement contracts, and associated farmer FPO groups."
+            icon={<ShieldCheck size={18} />}
+          />
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-line bg-soft-sage/40 text-muted">
+                <tr>
+                  <th className="p-3 font-extrabold">Buyer Enterprise</th>
+                  <th className="p-3 font-extrabold">Crop & Volume</th>
+                  <th className="p-3 font-extrabold">Associated Farmer FPO</th>
+                  <th className="p-3 font-extrabold">Target Price</th>
+                  <th className="p-3 font-extrabold">Supply Chain Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line/60">
+                {collectiveLots.map((lot) => (
+                  <tr key={lot.id} className="hover:bg-soft-sage/20">
+                    <td className="p-3 font-bold text-ink">{lot.buyerName || 'Unassigned Market Demand'}</td>
+                    <td className="p-3 font-medium text-ink">{lot.quantityQuintals} qtl of {lot.crop} ({lot.qualityGrade})</td>
+                    <td className="p-3 font-semibold text-forest">{lot.fpoName} ({lot.location})</td>
+                    <td className="p-3 font-bold text-ink">{formatINR(lot.targetPricePerQtl)} / qtl</td>
+                    <td className="p-3">
+                      <Badge tone={lot.status === 'matched' ? 'success' : 'warning'}>
+                        {lot.status === 'matched' ? 'Contract Settled & Audited' : 'Open Lot'}
+                      </Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
